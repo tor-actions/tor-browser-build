@@ -28,7 +28,7 @@ var:
   # Debian includes the following python versions:
   # bookworm (used for Android): 3.11.2
   # trixie (windows, macos): 3.13.5
-  firefox_minimum_python_version: 3.9
+  firefox_minimum_python_version: 3.10
 
 input_files:
   - project: container-image

@@ -10,7 +10,6 @@ container:
 
 var:
   glean_wheels_sha256sum:
-    20.0.0: 1cd7af27973dc32eb98ca294d71d8730034da5425e376f5ec28c10fb2d72a9f8
     20.1.0: 07f6cc35be669d9b3caad77b32813244ef453bd22e8883084aef762a074ad148
   deps:
     - python3

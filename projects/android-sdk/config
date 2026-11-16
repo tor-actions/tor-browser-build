@@ -7,7 +7,7 @@ var:
     mkdir -p /var/tmp/dist
     tar -C /var/tmp/dist -xf $rootdir/[% c("sdk_tarfile") %]
     export ANDROID_HOME=/var/tmp/dist/[% project %]
-    [[ -n "${ANDROID_NDK_HOME:-}" ]] && ln -s "${ANDROID_NDK_HOME:-}" "$ANDROID_HOME/ndk/[% pc('android-ndk', 'version') %]"
+    [[ -n "${ANDROID_NDK_HOME:-}" ]] && ln -s "${ANDROID_NDK_HOME:-}" "$ANDROID_HOME/ndk/[% pc(c('origin_project'), 'var/ndk_version', { step => c('origin_step') }) %]"
     export PATH=$PATH:$ANDROID_HOME/build-tools/[% c("version") %]
   google_repo: https://dl.google.com/android/repository
   android_release_dir: android-37.0
@@ -16,17 +16,24 @@ var:
   build_tools_version: 37
   build_tools_filename: 'build-tools_r[% c("var/build_tools_version") %]_linux.zip'
   build_tools_sha256sum: 01af179347cbcd9c208b7f8171f7b21f6dd1d2f85bcd15e88caa51d5d7b86060
-  commandlinetools_version: 15641748
-  commandlinetools_version_string: 21.0
+  commandlinetools_version: 16111833
+  commandlinetools_version_string: 23.0
   platform_tools_version: 37.0.0
 input_files:
   # Hashes can be compared with https://gitlab.com/fdroid/android-sdk-transparency-log/-/blob/master/checksums.json
   - URL: '[% c("var/google_repo") %]/commandlinetools-linux-[% c("var/commandlinetools_version") %]_latest.zip'
     name: android_commandlinetools
-    sha256sum: a66d5ef0238fc0162e9c1446602ce0dd41702d4dd7a94d2ce42d12b7f80baf7e
+    sha256sum: 0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8
   - URL: '[% c("var/google_repo") %]/[% c("var/build_tools_filename") %]'
     name: build_tools
     sha256sum: '[% c("var/build_tools_sha256sum") %]'
+  - URL: '[% c("var/google_repo") %]/platform-37.2_r02.zip'
+    name: platform-37.2
+    sha256sum: 17af98ec1427a1fed9ea278184aba71e53b87eca103655602f9fc64ef11ea4d3
+    # Created by running:
+    #   /var/tmp/dist/android-sdk/cmdline-tools/21.0/bin/sdkmanager --install 'platforms;android-37.2'
+    # Then copying the file /var/tmp/dist/android-sdk/platforms/android-37.2/package.xml
+  - filename: platform-37.2-package.xml
   - URL: '[% c("var/google_repo") %]/platform-37.1_r01.zip'
     name: platform-37.1
     sha256sum: cadf0a541847820ea3d8ffc5c192562a18376cf9ba510bf9659c772f9a442184

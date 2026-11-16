@@ -1,6 +1,6 @@
 # vim: filetype=yaml sw=2
-version: '0.31'
-git_hash: ae7fac200c751fe5696178ec84b9e0bd36ebecd4
+version: '0.32'
+git_hash: 4e0e50e797e8adcb989ce3b6a24e0a16ae2f684a
 git_url: https://gitlab.torproject.org/tpo/applications/uniffi-rs
 container:
   use_container: 1
@@ -17,4 +17,4 @@ steps:
         project: uniffi-rs
         pkg_type: cargo_vendor
         norec:
-          sha256sum: bad90f873a954babcf8230025ce40565fb6bda9727f606a97b4045dac3e86bfa
+          sha256sum: d04610f55afb5481cced2211a579c003be3204bac522e0fddfc11a529dc528cf

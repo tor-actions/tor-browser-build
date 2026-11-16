@@ -1,5 +1,5 @@
 # vim: filetype=yaml sw=2
-version: '156.0'
+version: '158.0'
 git_hash: 'v[% c("version") %]-TORBROWSER-build[% c("var/build_number") %]'
 git_url: https://gitlab.torproject.org/tpo/applications/application-services.git
 tag_gpg_id: 1
@@ -21,12 +21,15 @@ container:
 var:
   build_number: 1
   gradle_version: 8.14.3
-  glean_parser: 20.0.0
+  glean_parser: 20.1.0
   # NSS version ans sha256 are in libs/build-all.sh.
   nss_version: '3.125'
   nspr_version: '4.39'
   nss_sha256sum: fa3e7dcd151a7f3331a2dbf4cc57bcf4444e4c9c2b67ac00363409a7c4ecfa9d
   cargo_vendor_include_config: 1
+  # The ndk_version should be removed when using the default version (the
+  # target_prepend should be also removed in input_files)
+  ndk_version: 29.0.14206865
 
   application-services_versions_infos: '[% exec(c("basedir") _ "/tools/toolchain-updates/extract-application-services-versions-infos") %]'
 
@@ -53,6 +56,8 @@ steps:
       - project: container-image
       - project: '[% c("var/compiler") %]'
         name: '[% c("var/compiler") %]'
+        target_prepend:
+          - 'ndk_[% c("var/ndk_version") %]'
       - project: android-sdk
         name: android-sdk
       - project: gradle
@@ -89,7 +94,7 @@ steps:
         project: application-services
         pkg_type: cargo_vendor
         norec:
-          sha256sum: 19160c9bca5d0b1b98f2a0041dd0334e2ff79f81022d9fad8a96ffc7e4a410b2
+          sha256sum: ff96e8faf4d3ce48fee5a149578fdb2ddeb12762dbc02ed6d1bc2fbbe13c2f40
         enable: '[% !c("var/generate_gradle_dependencies_list") %]'
       - filename: gen-gradle-deps-file.py
         enable: '[% c("var/generate_gradle_dependencies_list") %]'

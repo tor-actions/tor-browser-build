@@ -20,7 +20,7 @@ container:
     build_apk: '[% !c("var/online_build") %]'
 
 var:
-  firefox_platform_version: '156.0a1'
+  firefox_platform_version: '158.0a1'
   geckoview_version: '[% c("var/firefox_platform_version") %]'
   browser_series: '17.0'
   browser_rebase: 2

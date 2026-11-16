@@ -1,15 +1,15 @@
-From 79855b71a1d9f69d4d5bd80f55f9d40f5ed99482 Mon Sep 17 00:00:00 2001
+From cb7f225b75707a61e37ab6ba09bb41d9ecee693f Mon Sep 17 00:00:00 2001
 From: Beatriz Rizental <bea@torproject.org>
 Date: Mon, 11 Aug 2025 18:24:08 +0200
 Subject: [PATCH] Bug 41523: Build the Glean Kotlin SDK with uniffi no-op
 
 ---
- glean-core/android/build.gradle                    | 14 +++++++++++++-
- .../telemetry/glean/scheduler/PingUploadWorker.kt  |  6 ++----
- 2 files changed, 15 insertions(+), 5 deletions(-)
+ glean-core/android/build.gradle                       | 11 +++++++++--
+ .../telemetry/glean/scheduler/PingUploadWorker.kt     |  6 ++----
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/glean-core/android/build.gradle b/glean-core/android/build.gradle
-index b1d4b8cdd..78cc88a78 100644
+index 5966a1b66..45bf19ae3 100644
 --- a/glean-core/android/build.gradle
 +++ b/glean-core/android/build.gradle
 @@ -196,6 +196,12 @@ ext.configurePublish()
@@ -25,18 +25,19 @@ index b1d4b8cdd..78cc88a78 100644
      doFirst {
          def libraryPath = gleanNative.asFileTree.matching {
              include "${nativeRustTarget}/libxul.*"
-@@ -207,7 +213,13 @@ def generateUniffiBindings = tasks.register("generateUniffiBindings") {
+@@ -207,12 +213,13 @@ def generateUniffiBindings = tasks.register("generateUniffiBindings") {
  
          exec {
              workingDir project.rootDir
--            commandLine 'cargo', 'uniffi-bindgen', 'generate', '--no-format', '--library', libraryPath, '--language', 'kotlin', '--out-dir', UNIFFI_OUT_DIR.get()
+-            commandLine 'cargo', 'uniffi-bindgen', 'generate',
 +            commandLine uniffiBindgenNoop, 'generate',
-+                '--no-format',
-+                '--library', libraryPath,
-+                '--language', 'kotlin',
-+                '--out-dir', UNIFFI_OUT_DIR.get(),
-+                '--config', "${project.projectDir}/../uniffi.toml",
-+                '--crate', 'glean_core'
+               '--no-format',
+               '--library', libraryPath,
+               '--language', 'kotlin',
+               '--config', "${project.projectDir}/../uniffi.toml",
+-              '--out-dir', UNIFFI_OUT_DIR.get()
++              '--out-dir', UNIFFI_OUT_DIR.get(),
++              '--crate', 'glean_core'
          }
      }
  

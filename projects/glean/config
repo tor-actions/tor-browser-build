@@ -1,9 +1,9 @@
 # vim: filetype=yaml sw=2
-git_hash: '92ecd18105fd2936e11936da749183369a491580' # v68.0.1
+git_hash: '9d987fd33e1dc3f2a89e5f5c4565ae696245f6eb' # v70.2.0
 git_url: https://github.com/mozilla/glean.git
 filename: '[% project %]-[% c("version") %]-[% c("var/build_id") %].tar.[% c("compress_tar") %]'
 # Check for mozilla-glean in gradle/libs.versions.toml in the tor-browser repository
-version: 68.0.1
+version: 70.2.0
 container:
   use_container: 1
   disable_network:
@@ -11,7 +11,10 @@ container:
 
 var:
   gradle_version: 8.14.3
-  glean_parser: 20.0.0
+  glean_parser: 20.1.0
+  # The ndk_version should be removed when using the default version (the
+  # target_prepend should be also removed in input_files)
+  ndk_version: 29.0.14206865
 
 steps:
   build:
@@ -19,6 +22,8 @@ steps:
       - project: container-image
       - project: '[% c("var/compiler") %]'
         name: '[% c("var/compiler") %]'
+        target_prepend:
+          - 'ndk_[% c("var/ndk_version") %]'
       - project: android-sdk
         name: android-sdk
       # These versions of build tools and platform are not the same version needed
@@ -44,7 +49,7 @@ steps:
         project: glean
         pkg_type: cargo_vendor
         norec:
-          sha256sum: b2c75f2e00ed34f7996b0365923efe225aed2e7d0fd048c47e48b6742c1e946c
+          sha256sum: f45e0a6c48469b27b295cef5cbf447e9a8582aff97865304fc63dfda3ef4e84e
       - filename: gradle-dependencies-list.txt
         name: gradle-dependencies-list
       - filename: 'gradle-dependencies-[% c("var/gradle_dependencies_version") %]'

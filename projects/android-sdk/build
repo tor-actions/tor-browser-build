@@ -29,6 +29,8 @@ unzip -qq $rootdir/[% c("input_files_by_name/platform-36.1") %] -d platforms
 mv $rootdir/platform-36.1-package.xml platforms/android-36.1/package.xml
 unzip -qq $rootdir/[% c("input_files_by_name/platform-37.1") %] -d platforms
 mv $rootdir/platform-37.1-package.xml platforms/android-37.1/package.xml
+unzip -qq $rootdir/[% c("input_files_by_name/platform-37.2") %] -d platforms
+mv $rootdir/platform-37.2-package.xml platforms/android-37.2/package.xml
 
 # Platform tools
 unzip -qq $rootdir/[% c("input_files_by_name/platform_tools") %]
