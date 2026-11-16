@@ -173,13 +173,21 @@ sub get_cbindgen_info {
 
 ## nasm
 sub get_nasm_info {
-  my $nasm = YAML::XS::LoadFile('taskcluster/kinds/toolchain/nasm.yml');
-  my $fetch = $nasm->{'linux64-nasm'}{'fetches'}{'fetch'}[0];
-  return set_error('nasm') unless $fetch;
-  set_version_info('nasm', substr $fetch, 5);
+  my $nasm = YAML::XS::LoadFile('taskcluster/kinds/fetch/toolchains.yml');
+  my $url = $nasm->{nasm}{fetch}{url};
+  my ($version) = $url =~ m|/nasm-(.+)\.tar\.xz$|;
+  return set_error('nasm') unless $version;
+  set_version_info('nasm', $version);
   set_rbm_info('nasm', {
     project => 'nasm',
     option  => 'version',
+  });
+  my $sha256 = $nasm->{nasm}{fetch}{sha256};
+  return set_error('nasm-sha256') unless $sha256;
+  set_version_info('nasm-sha256', $sha256);
+  set_rbm_info('nasm-sha256', {
+    project => 'nasm',
+    option  => 'var/nasm_sha256sum',
   });
 }
 

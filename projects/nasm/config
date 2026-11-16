@@ -4,6 +4,9 @@ filename: '[% project %]-[% c("version") %]-[% c("var/build_id") %].tar.[% c("co
 container:
   use_container: 1
 
+var:
+  nasm_sha256sum: b7324cbe86e767b65f26f467ed8b12ad80e124e3ccb89076855c98e43a9eddd4
+
 input_files:
   - project: container-image
   - project: '[% c("var/compiler") %]'
@@ -11,4 +14,4 @@ input_files:
     enable: '[% c("var/linux") %]'
   - URL: 'https://www.nasm.us/pub/nasm/releasebuilds/[% c("version") %]/nasm-[% c("version") %].tar.xz'
     name: nasm
-    sha256sum: b7324cbe86e767b65f26f467ed8b12ad80e124e3ccb89076855c98e43a9eddd4
+    sha256sum: '[% c("var/nasm_sha256sum") %]'
