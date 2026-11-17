@@ -1,11 +1,11 @@
 # vim: filetype=yaml sw=2
 filename: '[% project %]-[% c("version") %]-[% c("var/build_id") %].tar.[% c("compress_tar") %]'
-version: '[% c("abbrev") %]'
+version: 34
 # Notice: we are not enabling submodules because we use the same hacks as
 # Mozilla and re-use the LLVM we already build.
 # So, be sure to update also wasi-libc and wasi-config when you update this
 # git hash!
-git_hash: 935fe1acd2fcd7ea4aed2d5ee4527482862b6344
+git_hash: 5a0bf653a1a06e1c18867567c5937006d3394a69
 git_url: https://github.com/WebAssembly/wasi-sdk.git
 git_submodule: 0
 
@@ -14,20 +14,6 @@ container:
 
 var:
   no_crosscompile: 1
-
-targets:
-  linux:
-    var:
-      clang-project: clang-linux
-  android:
-    var:
-      clang-project: clang-linux
-  macos:
-    var:
-      clang-project: macosx-toolchain
-  windows:
-    var:
-      clang-project: mingw-w64-clang
 
 steps:
   build_compiler_rt:
@@ -76,6 +62,9 @@ input_files:
   - name: wasi-libc
     project: wasi-libc
     pkg_type: build
-  # taskcluster/scripts/misc/wasi-sdk.patch from Firefox's source code.
-  # Taken from gecko-dev@d1ed0165377c8d426ea0574194fecd37f167f313
-  - filename: wasi-sdk.patch
+  # taskcluster/scripts/misc/wasi-sdk-compat.patch from Firefox's source code.
+  # Modified to not try to run git at all
+  - filename: wasi-sdk-compat.patch
+  # taskcluster/scripts/misc/wasi-sdk-no-llvm-patches.patch from Firefox's source code.
+  - filename: wasi-sdk-no-llvm-patches.patch
+    enable: '[% !c("var/is_compiler_rt") %]'

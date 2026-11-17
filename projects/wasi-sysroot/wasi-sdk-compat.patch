@@ -1,0 +1,16 @@
+diff --git i/version.py w/version.py
+index bcec1c7..b837d7a 100755
+--- i/version.py
++++ w/version.py
+@@ -80,10 +80,7 @@ assert parse_git_version('wasi-sdk-23-some.tag-0-g317548590b40') == '23.0-some.t
+ assert parse_git_version('wasi-sdk-23-tag.rc1-1-g100') == '23.1-tag.rc1g100'
+ 
+ def git_version():
+-    version = exec(['git', 'describe', '--long', '--candidates=999',
+-                    '--match=wasi-sdk-*', '--dirty=+m', f'--abbrev={GIT_REF_LEN}'],
+-                    os.path.dirname(sys.argv[0]))
+-    return parse_git_version(version)
++    return os.environ.get('WASI_SDK_VERSION', '0') + '.0'
+ 
+ 
+ def parse_cmake_set(line):

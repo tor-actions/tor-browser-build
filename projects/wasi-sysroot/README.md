@@ -35,9 +35,8 @@ The default `build` target builds the wasi-sysroot, while the `build_compiler_rt
 target builds the wasm32 compiler-rt which gets injected into clang by the `clang-linux`,
 `mingw-w64-clang` and `macosx-toolchain` projects.
 
-These build scripts are adaptations of Firefox's `taskcluster/scripts/misc/build-sysroot-wasi.sh`
-and `taskcluster/scripts/misc/build-compiler-rt-wasi.sh`. **After ESR updates, we should
-check if that script was updated.**
+These build scripts are adaptations of Firefox's `taskcluster/scripts/misc/build-wasi-sdk.sh`.
+**After ESR updates, we should check if that script was updated.**
 
 # Different build ids, same outputs
 

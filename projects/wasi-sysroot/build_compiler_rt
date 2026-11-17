@@ -1,20 +1,14 @@
 #!/bin/bash
 [% INCLUDE 'build_common' %]
 
-make \
-  LLVM_PROJ_DIR=$LLVM_HOME \
-  PREFIX=/wasi \
-  build/compiler-rt.BUILT \
-  NINJA_FLAGS='-j[% c("num_procs") %]'
+cmake --build build/sysroot --target compiler-rt -j[% c("num_procs") %]
 
 # We are putting this file already in the folder it should be when moved into clang.
 # This way, consumers can just untar this project into a clang folder and be done.
-rtdir=/var/tmp/dist/clang/lib/clang/[% pc("llvm-project", "var/llvm_major") %]/lib/wasi
+rtdir=/var/tmp/dist/clang/lib/clang/[% pc("llvm-project", "var/llvm_major") %]/lib
 mkdir -p $rtdir
-mv build/compiler-rt/lib/wasi/* $rtdir/
-# Add wasip1 directories to wasi sysroot and compiler-rt.
-# See firefox commit 630a929dcf8de5f46d3affe52607ed588276393a
-cp -r $rtdir "$rtdir/../wasip1"
+mv build/sysroot/install/wasi-resource-dir/lib/* $rtdir/
+test -f $rtdir/wasm32-unknown-wasi/libclang_rt.builtins.a
 
 cd /var/tmp/dist
 [% c('tar', {
