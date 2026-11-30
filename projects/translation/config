@@ -12,19 +12,19 @@ compress_tar: 'gz'
 steps:
   base-browser:
     base-browser: '[% INCLUDE build %]'
-    git_hash: 62b5df0dd7513b83c15945d9dabe1b47783adf0a
+    git_hash: 5b961aa682096372df1c45904a760ce158f5c7c6
     targets:
       nightly:
         git_hash: 'base-browser'
   tor-browser:
     tor-browser: '[% INCLUDE build %]'
-    git_hash: c27a3e317da477b0d9b0d67ee4fc2a5f9d0eb740
+    git_hash: 5d1cdc7c2c7e670899e19f7cf37cdd3ba6885e19
     targets:
       nightly:
         git_hash: 'tor-browser'
   mullvad-browser:
     mullvad-browser: '[% INCLUDE build %]'
-    git_hash: 7ccb76bc67daa5d88da4a1e3ae0021b19bc55c4b
+    git_hash: ce0d5f70fb363771eaa7b8c7eae3182cdea0b318
     targets:
       nightly:
         git_hash: 'mullvad-browser'
@@ -32,7 +32,7 @@ steps:
     fenix: '[% INCLUDE build %]'
     # We need to bump the commit before releasing but just pointing to a branch
     # might cause too much rebuidling of the Firefox part.
-    git_hash: d05b04b14cdccd0825213b96a75013b9312a9b79
+    git_hash: ce35e612c6e4fb63aad61b19714c2a0818c64359
     compress_tar: 'zst'
     targets:
       nightly:

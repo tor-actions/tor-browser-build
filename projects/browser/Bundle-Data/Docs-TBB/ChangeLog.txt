@@ -1,3 +1,53 @@
+Tor Browser 17.0a1 - December 1 2026
+ * All Platforms
+   * Updated NoScript to 13.6.38.91001984
+   * Updated Tor to 0.4.9.17
+   * Bug 44930: Implement the commands on the Rust control port [tor-browser]
+   * Bug 45344: Remove `getBridges` from TorProviderBase [tor-browser]
+   * Bug 45420: Synchronize 153-based alphas with RR alphas [tor-browser]
+   * Bug 45425: Use XPCOM types for some tor integration observers [tor-browser]
+   * Bug 45438: Update OneCRL on 17.0 alpha [tor-browser]
+   * Bug 45481: Clean-up the low-level sendCommand methods [tor-browser]
+   * Bug 45505: Write the boilerplate to use gtest in the oxidized tor integration [tor-browser]
+   * Bug 41895: Fetch builtin bridges from rdsys [tor-browser-build]
+ * Windows + macOS + Linux
+   * Updated Firefox to 156.0a1
+   * Bug 40100: Tor Browser waits for the page to fully finish loading before showing Onion Location pill [tor-browser]
+   * Bug 45213: Use generic window titles by default [tor-browser]
+   * Bug 40999: Do not enable CookieAuthentication by default [tor-browser-build]
+ * Windows + Android
+   * Updated zlib to 1.4
+ * macOS
+   * Bug 45240: Adapt updater patch for changes in Firefox 154 (macOS) [tor-browser]
+ * Android
+   * Updated GeckoView to 156.0a1
+   * Updated Zstandard to 1.6.0
+   * Bug 45181: Enable unified trust panel for android [tor-browser]
+   * Bug 45431: 156 has some onboarding/suggestions on Android [tor-browser]
+   * Bug 45365: disable ipprotection for android for all in nimbus [tor-browser]
+   * Bug 41919: Android 16.0.1's tor picked up the dynamic zlib [tor-browser-build]
+   * Bug 41934: Nightly based on 156 is not building for Android [tor-browser-build]
+ * Build System
+   * All Platforms
+     * Bug 41856: Update toolchains for 154 [tor-browser-build]
+     * Bug 41857: Update toolchains for 155 [tor-browser-build]
+     * Bug 41903: Update toolchains for Firefox 156 [tor-browser-build]
+     * Bug 41910: Update apt for security update (CVE-2026-109518) [tor-browser-build]
+     * Bug 41937: projects/tor-expert-bundle/build and projects/tor-expert-bundle-aar/build should not create the destination directory if it fails [tor-browser-build]
+     * Bug 41938: Improve error message when firefox or geckoview git_hash is incorrect [tor-browser-build]
+   * Windows + Linux + Android
+     * Updated Go to 1.27.4
+     * Bug 41915: Update Go to 1.27.x [tor-browser-build]
+   * Windows + Android
+     * Bug 41916: zlib updates should be listed in the relevant platforms in changelogs [tor-browser-build]
+   * macOS
+     * Bug 41931: Refactor hfsplus-tools to allow passing the creation time and use that to generate the volume UUID. [tor-browser-build]
+   * Android
+     * Bug 41814: Use new apksigner from build-tools_r37_linux.zip in signing script [tor-browser-build]
+     * Bug 41912: Add `--preserve-alignment true` to apksigner sign calls [tor-browser-build]
+     * Bug 41917: zlib 1.4 does not build with -fvisibility=hidden on Android [tor-browser-build]
+     * Bug 41942: Use target_replace rather than target_prepend in Geckoview [tor-browser-build]
+
 Tor Browser 16.0a14 - October 13 2026
  * All Platforms
    * Updated NoScript to 13.6.36.90201984

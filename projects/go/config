@@ -1,11 +1,11 @@
 # vim: filetype=yaml sw=2
-version: '1.27.3'
+version: '1.27.4'
 filename: '[% project %]-[% c("version") %]-[% c("var/osname") %]-[% c("var/build_id") %].tar.[% c("compress_tar") %]'
 container:
   use_container: 1
 
 var:
-  source_sha256: 6e7749035cf360f06b2575d162ea79df9fda8ef671889e5c375f8e50777f26bb
+  source_sha256: 73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099
   no_crosscompile: 1
   setup: |
     mkdir -p /var/tmp/dist

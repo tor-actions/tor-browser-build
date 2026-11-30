@@ -1,3 +1,25 @@
+Mullvad Browser 17.0a1 - December 1 2026
+ * All Platforms
+   * Updated Firefox to 156.0a1
+   * Updated NoScript to 13.6.38.91001984
+   * Updated Mullvad Browser Extension to 0.9.11
+   * Updated uBlock Origin to 1.77.4
+   * Bug 45213: Use generic window titles by default [tor-browser]
+   * Bug 45420: Synchronize 153-based alphas with RR alphas [tor-browser]
+   * Bug 45438: Update OneCRL on 17.0 alpha [tor-browser]
+ * macOS
+   * Bug 45240: Adapt updater patch for changes in Firefox 154 (macOS) [tor-browser]
+ * Build System
+   * All Platforms
+     * Bug 41856: Update toolchains for 154 [tor-browser-build]
+     * Bug 41857: Update toolchains for 155 [tor-browser-build]
+     * Bug 41903: Update toolchains for Firefox 156 [tor-browser-build]
+     * Bug 41910: Update apt for security update (CVE-2026-109518) [tor-browser-build]
+     * Bug 41928: Improved management of Mullvad Browser build submission problems [tor-browser-build]
+     * Bug 41938: Improve error message when firefox or geckoview git_hash is incorrect [tor-browser-build]
+   * MacOS
+     * Bug 41931: Refactor hfsplus-tools to allow passing the creation time and use that to generate the volume UUID. [tor-browser-build]
+
 Mullvad Browser 16.0a14 - October 13 2026
  * All Platforms
    * Updated Firefox to 153.5.0esr

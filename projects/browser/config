@@ -87,16 +87,16 @@ input_files:
     enable: '[% !c("var/android") %]'
   - filename: dmg-root
     enable: '[% c("var/macos") %]'
-  - URL: https://dist.torproject.org/torbrowser/noscript/noscript-13.6.36.90201984.xpi
+  - URL: https://dist.torproject.org/torbrowser/noscript/noscript-13.6.38.91001984.xpi
     name: noscript
-    sha256sum: 4d0c4c0daaaf253075e9af297151676dafdd985b2103e8948518f9d7192b1e1e
-  - URL: https://addons.mozilla.org/firefox/downloads/file/5034826/ublock_origin-1.75.0.xpi
+    sha256sum: 6552120d5a6d48c62b16c11314399f76cf893c4f7b150e840df97492e060e289
+  - URL: https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi
     name: ublock-origin
-    sha256sum: 5b74415860456370644bd80f16125e865b0e6c356bb5dfcfb84069967eaa5287
+    sha256sum: 5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a
     enable: '[% c("var/mullvad-browser") %]'
-  - URL: https://cdn.mullvad.net/browser-extension/0.9.10/mullvad-browser-extension-0.9.10.xpi
+  - URL: https://cdn.mullvad.net/browser-extension/0.9.11/mullvad-browser-extension-0.9.11.xpi
     name: mullvad-extension
-    sha256sum: d8adfd5d83c67d8d50d9466c6564755de79a8a0825f5c67a151919506d411b30
+    sha256sum: 462cb43b7e87bbae6ea377538c96866dccc193d657f9f430062fdbbab87881fd
     enable: '[% c("var/mullvad-browser") %]'
   - project: manual
     name: manual
