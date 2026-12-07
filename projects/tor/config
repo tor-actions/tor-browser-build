@@ -46,3 +46,6 @@ input_files:
   - name: zstd
     project: zstd
     enable: '[% c("var/android") %]'
+  - name: autoconf
+    project: autoconf
+    enable: '[% c("var/linux") %]'
