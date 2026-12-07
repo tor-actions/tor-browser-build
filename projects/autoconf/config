@@ -1,0 +1,11 @@
+# vim: filetype=yaml sw=2
+version: 2.73
+filename: '[% project %]-[% c("version") %]-[% c("var/build_id") %].tar.[% c("compress_tar") %]'
+container:
+  use_container: 1
+
+input_files:
+  - name: autoconf
+    URL: 'https://ftp.gnu.org/gnu/autoconf/autoconf-[% c("version") %].tar.xz'
+    sha256sum: 9fd672b1c8425fac2fa67fa0477b990987268b90ff36d5f016dae57be0d6b52e
+  - project: container-image

@@ -39,6 +39,9 @@ openssldir=/var/tmp/dist/openssl
 
   # This is needed to make RPATH unavailable. See bug 9150.
   export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$TORBINDIR"
+
+  tar -C /var/tmp/dist -xf [% c('input_files_by_name/autoconf') %]
+  export PATH=/var/tmp/dist/autoconf/bin:$PATH
 [% END %]
 
 [% IF c("var/macos") %]
