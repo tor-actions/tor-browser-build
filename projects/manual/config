@@ -1,7 +1,7 @@
 # vim: filetype=yaml sw=2
 # To update, see doc/how-to-update-the-manual.txt
 # Remember to update also the package's hash, with the version!
-version: 433620
+version: 437405
 filename: 'manual-[% c("version") %]-[% c("var/build_id") %].tar.[% c("compress_tar") %]'
 container:
   use_container: 1
@@ -23,6 +23,6 @@ input_files:
   - project: container-image
   - URL: 'https://build-sources.tbb.torproject.org/marble-support_[% c("version") %].zip'
     name: manual
-    sha256sum: b4012d8e55c9dd1cb2458331349c232ae26cbf404f3823c5bf4a9a603359d15a
+    sha256sum: 46348f1db45be88e3df85b61734973312541a6db2f425012f843c25a7fea8620
   - filename: package_marble_build_artifacts.py
     name: package_script

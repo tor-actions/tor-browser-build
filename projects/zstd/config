@@ -1,7 +1,7 @@
 # vim: filetype=yaml sw=2
-version: 1.5.7
+version: 1.6.0
 git_url: https://github.com/facebook/zstd.git
-git_hash: f8745da6ff1ad1e7bab384bd1f9d742439278e99
+git_hash: 916e8e70b33317d469a41ee837e47317807815c8
 filename: '[% project %]-[% c("version") %]-[% c("var/osname") %]-[% c("var/build_id") %].tar.[% c("compress_tar") %]'
 
 container:
