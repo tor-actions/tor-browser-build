@@ -83,15 +83,12 @@
     popd
 
     [% IF !c('var/android') -%]
-      # torbutton properties files.
-      # TODO: Remove once we no longer have torbutton locale files.
-      torbutton_locales="toolkit/torbutton/chrome/locale/"
-      torbutton_jar="toolkit/torbutton/jar.mn"
+      # Legacy .properties files.
+      # TODO: Remove once we finish the migration to Fluent.
+      properties_dir="browser/chrome/browser/"
       for lang in $supported_locales; do
-        mkdir -p "$torbutton_locales/$lang"
-        mv "$rootdir/translation-tor-browser/$lang"/*.properties "$torbutton_locales/$lang/"
-        echo "% locale torbutton $lang %locale/$lang/" >> "$torbutton_jar"
-        echo "    locale/$lang (chrome/locale/$lang/*)" >> "$torbutton_jar"
+        src_dir=$rootdir/translation-tor-browser/$lang
+        find $src_dir ! -name brand.properties -and -name '*.properties' -exec mv {} "$l10ncentral/$lang/$properties_dir/" \;
       done
     [% END -%]
   [% ELSIF c('input_files_by_name/translation-mullvad-browser') -%]
