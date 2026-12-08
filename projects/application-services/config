@@ -45,7 +45,7 @@ steps:
       # Due to some issue in application-service causing non matching
       # builds when build time differ a lot, we need to do periodic rebuilds:
       # https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/merge_requests/937#note_3009480
-      rebuild_date: '2026-04-08'
+      rebuild_date: '2026-12-08'
       arch_deps:
         # Needed to build NSS
         - gyp
