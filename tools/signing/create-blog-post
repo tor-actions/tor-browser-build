@@ -14,13 +14,13 @@ then
   blog_dir_base="new-release-tor-browser"
   lead=../../../assets/static/images/blog/tor-browser-stable.png
   title="New Release: Tor Browser $tbb_version"
-  download_page='https://www.torproject.org/download/'
+  download_page='https://download.torproject.org/'
   alpha_reminder=''
 else
   blog_dir_base="new-alpha-release-tor-browser"
   lead=../../../assets/static/images/blog/tor-browser-alpha.png
   title="New Alpha Release: Tor Browser $tbb_version"
-  download_page='https://www.torproject.org/download/alpha/'
+  download_page='https://download.torproject.org/'
   alpha_reminder="⚠️ **Reminder**: The Tor Browser Alpha release-channel is for [testing only](https://community.torproject.org/user-research/become-tester/). As such, Tor Browser Alpha is not intended for general use because it is more likely to include bugs affecting usability, security, and privacy.
 
 Moreover, Tor Browser Alphas are now based on Firefox's betas. Please read more about this important change in the [Future of Tor Browser Alpha](https://blog.torproject.org/future-of-tor-browser-alpha/) blog post.
