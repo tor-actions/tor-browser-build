@@ -354,6 +354,48 @@ sub get_toolchains_fetch_info {
       set_error("windows-app-sdk-$name");
     }
   }
+
+  # gcc
+  my $toolchain_gcc = YAML::XS::LoadFile('taskcluster/kinds/toolchain/gcc.yml');
+  my ($gcc_name, $gcc_version);
+  foreach my $toolchain_name (sort keys %{$toolchain_gcc}) {
+    next unless my $ta = $toolchain_gcc->{$toolchain_name}{run}{'toolchain-alias'};
+    my @a = ref $ta eq 'ARRAY' ? @$ta : ( $ta );
+    if (grep { $_ eq 'linux64-gcc' } @a) {
+      foreach my $fetch (@{$toolchain_gcc->{$toolchain_name}{fetches}{fetch}}) {
+        if ($fetch =~ m/^gcc-(.+)$/) {
+          $gcc_version = $1;
+          $gcc_name = $fetch;
+          last;
+        }
+      }
+      last;
+    }
+  }
+  if (!$gcc_name) {
+    set_error('gcc_version');
+    set_error('gcc_sha256sum');
+    goto AFTER_GCC;
+  }
+  if ($gcc_version) {
+    set_rbm_info('gcc_version', {
+        project => 'gcc-source',
+        option  => 'version',
+      });
+    set_version_info('gcc_version', $gcc_version);
+  } else {
+    set_error('gcc_version') unless $gcc_version;
+  }
+  if ($gcc_name && $d->{$gcc_name}{fetch}{sha256}) {
+    set_rbm_info('gcc_sha256sum', {
+        project => 'gcc-source',
+        option  => 'var/gcc_sha256sum',
+      });
+    set_version_info('gcc_sha256sum', $d->{$gcc_name}{fetch}{sha256});
+  } else {
+    set_error('gcc_sha256sum');
+  }
+  AFTER_GCC:
 }
 
 ## Extract infos from python/mozboot/mozboot/android.py

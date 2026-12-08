@@ -1,7 +1,9 @@
 # vim: filetype=yaml sw=2
 version: 11.5.0
 filename: 'gcc-[% c("version") %].tar.xz'
+var:
+  gcc_sha256sum: a6e21868ead545cf87f0c01f84276e4b5281d672098591c1c896241f09363478
 input_files:
   - URL: 'https://gcc.gnu.org/pub/gcc/releases/gcc-[% c("version") %]/gcc-[% c("version") %].tar.xz'
-    sha256sum: a6e21868ead545cf87f0c01f84276e4b5281d672098591c1c896241f09363478
+    sha256sum: '[% c("var/gcc_sha256sum", {error_if_undef => 1} %]'
     name: gcc
