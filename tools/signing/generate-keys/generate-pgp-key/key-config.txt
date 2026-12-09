@@ -1,0 +1,12 @@
+%echo Generating key
+Key-Type: RSA
+Key-Length: 4096
+Key-Usage: auth
+Subkey-Type: RSA
+Subkey-Length: 4096
+Subkey-Usage: sign
+Expire-Date: 2y
+Name-Real: Tor VPN
+Name-Email: vpn-bugs@torproject.org
+%commit
+%echo Done

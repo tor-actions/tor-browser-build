@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+script_dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+gpg_homedir="$script_dir/gpg-homedir"
+mkdir -p "$gpg_homedir"
+chmod 700 "$gpg_homedir"
+gpg --homedir "$gpg_homedir" --batch --generate-key "$script_dir/key-config.txt"
