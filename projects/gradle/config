@@ -1,8 +1,6 @@
 # vim: filetype=yaml sw=2
 filename: '[% project %]-[% c("version") %].tar.[% c("compress_tar") %]'
 version: '[% pc(c("origin_project"), "var/gradle_version", { error_if_undef => 1 }) %]'
-container:
-  use_container: 1
 
 var:
   setup: |
@@ -15,7 +13,6 @@ var:
     9.7.1: acd53f1edaf02f1a8ff99879f8a34b302661a057d9b063ae9e35b552f804d20a
 
 input_files:
-  - project: container-image
   - URL: https://downloads.gradle.org/distributions/gradle-[% c("version") %]-bin.zip
     name: gradle
     sha256sum: '[% c("var/gradle_sha256sum/" _ c("version"), { error_if_undef => 1 }) %]'
