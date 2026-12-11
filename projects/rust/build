@@ -118,7 +118,8 @@ cd build
 # configure script in this case.
 #
 # Finally, we tell Rust to use some tools from LLVM, like the prebuilt
-# binaries do.
+# binaries do. We also set llvm.link-jobs to our num_procs value to control
+# linker parallelism when building LLVM (see tor-browser-build#41949)
 
 ../configure \
   --prefix=$distdir \
@@ -137,6 +138,7 @@ cd build
   --set target.wasm32-unknown-unknown.ar=llvm-ar \
   --set target.wasm32-unknown-unknown.ranlib=llvm-ranlib \
   --set rust.lld=true \
+  --set llvm.link-jobs=[% c("num_procs") %] \
   [% c("var/target_flags") %]
 
 make -j[% c("num_procs") %]
