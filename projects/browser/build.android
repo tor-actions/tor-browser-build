@@ -127,6 +127,9 @@ test_apk=[% dest_dir %]/[% c('filename') %]/[% c("var/project-name") %]-[% c("ve
 cp $geckoviewdir/tests/*-androidTest.apk $test_apk
 apksigner sign --verbose --min-sdk-version [% c("var/android_min_api") %] --ks $rootdir/android-qa.keystore --out $test_apk --in $test_apk --ks-key-alias androidqakey --key-pass pass:android --ks-pass pass:android
 
+# Symbols to publish to the play store.
+cp $geckoviewdir/symbols.zip [% dest_dir %]/[% c('filename') %]/[% c("var/project-name") %]-android-symbols-[% c("version") %].zip
+
 [%IF c("var/tor-browser") -%]
     tor_expert_bundle_src="[% c('input_files_by_name/tor-expert-bundle') %]"
     # strip off trailing "$buildid.tar.gz"

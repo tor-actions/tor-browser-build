@@ -17,6 +17,18 @@ export WASI_SYSROOT=/var/tmp/dist/wasi-sysroot/
 echo "Starting ./mach build $(date)"
 ./mach build --verbose [% IF c('var/generate_gradle_dependencies_list') %]2>&1 | tee -a $gradle_logs[% END %]
 
+echo "Copying debug artifacts $(date)"
+debug_dir=/var/tmp/build/debug-symbols/[% c("var/abi") %]
+mkdir -p $debug_dir
+pushd obj-*
+obj_base=$(pwd)
+pushd dist/geckoview/lib/[% c("var/abi") %]
+for i in *.so; do
+  cp -l "$obj_base/dist/bin/$i" "$debug_dir/"
+done
+popd
+popd
+
 [% IF c("var/dev_artifacts") -%]
   echo "Building development artifacts"
 
@@ -59,8 +71,16 @@ echo "Starting ./mach build $(date)"
 echo "Build finished, copying the AAR to the to the destination directory $(date)"
 
 [% IF !c("var/android_single_arch") -%]
-  mkdir -p "$outdir/[% project %]"
-  cp obj-*/gradle/target.maven.zip $outdir/[% project %]/
+  mkdir -p "$outdir"
+  cp obj-*/gradle/target.maven.zip $outdir/
+
+  pushd /var/tmp/build
+  [% c('tar', {
+      tar_src => 'debug-symbols',
+      tar_args => '-cJf $outdir/debug-symbols.tar.xz',
+    }) %]
+  popd
+
 [% ELSE -%]
 [% INCLUDE 'build_ac_fenix.sh' %]
 [% END -%]

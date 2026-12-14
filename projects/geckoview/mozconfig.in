@@ -23,7 +23,7 @@ ac_add_options --disable-bootstrap
   ac_add_options --enable-rust-simd
   ac_add_options --enable-lto=cross
 
-  ac_add_options --enable-strip
+  ac_add_options --disable-strip
   ac_add_options --enable-install-strip
 
   [% IF c("var/android-aarch64") -%]

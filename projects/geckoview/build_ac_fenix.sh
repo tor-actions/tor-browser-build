@@ -64,5 +64,16 @@ mv $objdir/gradle/build/mobile/android/fenix/app/outputs/apk/androidTest/$varian
 
 popd
 
+pushd /var/tmp/build/debug-symbols
+# The Play Store has a maximum size for the symbol file, and we exceed it.
+# Therefore, we do not include the full debug symbols, but only the symbol
+# table, which is enough to reconstruct stack traces for crashes.
+find -name '*.so' -exec llvm-strip --strip-debug {} \;
+[% c('zip', {
+    zip_src => [ '*' ],
+    zip_args => '$outdir/' _ project _ '/symbols.zip'
+  }) %]
+popd
+
 # Remove universal apk files, since we don't use them (tor-browser-build#41843)
 find $outdir/[% project %] -name 'app-universal-*.apk' -delete

@@ -3,11 +3,15 @@
 
 # Specify the architectures we want to merge
 export MOZ_ANDROID_FAT_AAR_ARCHITECTURES=armeabi-v7a,arm64-v8a,x86_64
-export MOZ_ANDROID_FAT_AAR_ARMEABI_V7A=$rootdir/[% c('input_files_by_name/geckoview_armv7') %]/geckoview/target.maven.zip
-export MOZ_ANDROID_FAT_AAR_ARM64_V8A=$rootdir/[% c('input_files_by_name/geckoview_aarch64') %]/geckoview/target.maven.zip
-export MOZ_ANDROID_FAT_AAR_X86_64=$rootdir/[% c('input_files_by_name/geckoview_x86_64') %]/geckoview/target.maven.zip
+export MOZ_ANDROID_FAT_AAR_ARMEABI_V7A=$rootdir/[% c('input_files_by_name/geckoview_armv7') %]/target.maven.zip
+export MOZ_ANDROID_FAT_AAR_ARM64_V8A=$rootdir/[% c('input_files_by_name/geckoview_aarch64') %]/target.maven.zip
+export MOZ_ANDROID_FAT_AAR_X86_64=$rootdir/[% c('input_files_by_name/geckoview_x86_64') %]/target.maven.zip
 
 [% INCLUDE 'build_common.sh' %]
+
+tar -C /var/tmp/build -xf $rootdir/[% c('input_files_by_name/geckoview_armv7') %]/debug-symbols.tar.xz
+tar -C /var/tmp/build -xf $rootdir/[% c('input_files_by_name/geckoview_aarch64') %]/debug-symbols.tar.xz
+tar -C /var/tmp/build -xf $rootdir/[% c('input_files_by_name/geckoview_x86_64') %]/debug-symbols.tar.xz
 
 ./mach build --verbose
 
