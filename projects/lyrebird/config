@@ -1,5 +1,5 @@
 # vim: filetype=yaml sw=2
-version: 0.10.0
+version: 0.10.1
 git_url: https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird.git
 git_hash: '[% c("version") %]'
 tag_gpg_id: 1
@@ -9,7 +9,7 @@ container:
   use_container: 1
 
 var:
-  go_vendor_sha256sum: e66b311c5fda698dcd9420a42d9c2f1cfc18e0d0ad9090bfb48904c7459534e2
+  go_vendor_sha256sum: 7ef3372e2549872668918f325044ef2ba88d67d894cceccd92ec39b954b55134
 
 targets:
   nightly:
@@ -22,7 +22,7 @@ targets:
         if [ -e "/var/tmp/build/[% project %]-[% c('version') %]/go-1.22.patch" ]; then
           patch -p1 < "/var/tmp/build/[% project %]-[% c('version') %]/go-1.22.patch"
         fi
-      go_vendor_sha256sum: 7ead3933bccf9a239b49ad16234a9e9ed17558af2362e81de1c723c272170fcb
+      go_vendor_sha256sum: a661204237886c2c7a0da450bcfa4f7d749e0d3628ddc40f5f998c5bd61f1d10
 
 steps:
   build:
