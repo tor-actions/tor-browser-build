@@ -1,3 +1,16 @@
+Mullvad Browser 17.0a2 - December 16 2026
+ * All Platforms
+   * Updated Firefox to 158.0a1
+   * Updated NoScript to 13.6.40.90201984
+   * Bug 45536: Disable the AIWindow manifest [tor-browser]
+   * Bug 45552: Drop unused and/or unmaintained tools [tor-browser]
+ * Build System
+   * All Platforms
+     * Bug 41927: Update toolchains for 158 [tor-browser-build]
+     * Bug 41949: RBM_NUM_PROCS should be used for linker concurrency in projects/rust [tor-browser-build]
+     * Bug 41954: Make list_toolchain_updates check for gcc/libstdc++ version [tor-browser-build]
+     * Bug 41957: Remove Henry from authorized tag signers [tor-browser-build]
+
 Mullvad Browser 17.0a1 - December 1 2026
  * All Platforms
    * Updated Firefox to 156.0a1

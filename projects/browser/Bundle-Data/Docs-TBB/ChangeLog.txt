@@ -1,3 +1,45 @@
+Tor Browser 17.0a2 - December 16 2026
+ * All Platforms
+   * Updated NoScript to 13.6.40.90201984
+   * Updated Tor to 0.4.9.18
+   * Updated OpenSSL to 3.5.10
+   * Bug 45461: TorProcess passes bare IPv6 hosts to tor as host:port [tor-browser]
+   * Bug 45469: Create an XPCOM TorProvider interface [tor-browser]
+   * Bug 45532: Oxidize TorProcess [tor-browser]
+   * Bug 45536: Disable the AIWindow manifest [tor-browser]
+   * Bug 45550: Use URI_CAN_LOAD_IN_PRIVILEGEDABOUT_PROCESS in about:torconnect [tor-browser]
+   * Bug 45552: Drop unused and/or unmaintained tools [tor-browser]
+   * Bug 45553: Move remaining .properties to standard locations [tor-browser]
+   * Bug 45563: Remove default SOCKS flags from TorProcess.sys.mjs [tor-browser]
+   * Bug 45570: test_socks_listeners fails on Windows [tor-browser]
+   * Bug 45580: Backport Bug 2074237: fog's metrics.rs take a long time to build [tor-browser]
+ * Windows + macOS + Linux
+   * Updated Firefox to 158.0a1
+ * Android
+   * Updated GeckoView to 158.0a1
+   * Bug 44637: Display conflux circuits in Android circuit display [tor-browser]
+   * Bug 45581: Add a build-time flag to disable WebGPU on Android [tor-browser]
+   * Bug 45589: Screen rapidly flashes (very fast) after loading webpage [tor-browser]
+   * Bug 41968: 158.0a1-based Android exceeds the play store threshold [tor-browser-build]
+ * Build System
+   * All Platforms
+     * Bug 41927: Update toolchains for 158 [tor-browser-build]
+     * Bug 41949: RBM_NUM_PROCS should be used for linker concurrency in projects/rust [tor-browser-build]
+     * Bug 41954: Make list_toolchain_updates check for gcc/libstdc++ version [tor-browser-build]
+     * Bug 41957: Remove Henry from authorized tag signers [tor-browser-build]
+     * Bug 41958: Update the download URLs on the blog template [tor-browser-build]
+   * Windows + macOS + Linux
+     * Bug 41961: Move remaining .properties to standard locations [tor-browser-build]
+   * Windows + Linux + Android
+     * Updated Go to 1.27.5
+   * Linux
+     * Bug 41951: We need autoconf 2.70 to build tor [tor-browser-build]
+   * Android
+     * Bug 45548: geckoview 158 build error: Unresolved reference 'ic_onboarding_search_widget' [tor-browser]
+     * Bug 41966: Gradle does not need to be built in a container [tor-browser-build]
+     * Bug 41969: Generate and upload debug symbols to the Play Store [tor-browser-build]
+     * Bug 41970: Disable relay support on Android builds [tor-browser-build]
+
 Tor Browser 17.0a1 - December 1 2026
  * All Platforms
    * Updated NoScript to 13.6.38.91001984
