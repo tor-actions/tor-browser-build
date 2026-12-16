@@ -11,14 +11,11 @@ from git import Repo
 
 
 GITLAB_LABELS = [
-    "Apps::Product::TorBrowser",
-    "esr-next",
-    "Priority::Medium",
-    "Apps::Impact::Unknown",
+    "Product::Tor_Browser",
     "Apps::Type::Audit",
 ]
-GITLAB_MILESTONE = "Browser 16.0"
-
+GITLAB_MILESTONE = "Browser 17.0"
+GITLAB_PARENT = "tpo/applications&22"
 
 def download_bugs(query):
     url = f"https://bugzilla.mozilla.org/rest/bug?{query}&include_fields=id,product,component,summary"
@@ -129,6 +126,8 @@ def generate_csv(bugs, audit_issue, query, output_path):
                 + url_encode("/label ~" + (" ~".join(GITLAB_LABELS)))
                 + "%0A"
                 + url_encode(f'/milestone %"{GITLAB_MILESTONE}"')
+                + "%0A"
+                + url_encode(f'/set_parent {GITLAB_PARENT}')
                 + "%0A"
                 + url_encode(
                     f"/relate tpo/applications/tor-browser#{audit_issue}"
