@@ -18,6 +18,7 @@ Tor Browser 17.0a2 - December 16 2026
  * Android
    * Updated GeckoView to 158.0a1
    * Bug 44637: Display conflux circuits in Android circuit display [tor-browser]
+   * Bug 45498: Intermittent crash after bootstrap on Android [tor-browser]
    * Bug 45581: Add a build-time flag to disable WebGPU on Android [tor-browser]
    * Bug 45589: Screen rapidly flashes (very fast) after loading webpage [tor-browser]
    * Bug 41968: 158.0a1-based Android exceeds the play store threshold [tor-browser-build]
